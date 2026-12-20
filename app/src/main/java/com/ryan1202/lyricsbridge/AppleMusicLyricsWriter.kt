@@ -1,6 +1,8 @@
 package com.ryan1202.lyricsbridge
 
+import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.media.session.MediaController as PlatformController
 import android.media.session.MediaSession
 import android.media.MediaMetadata
@@ -14,7 +16,9 @@ import androidx.core.content.ContextCompat
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
+import androidx.media3.session.MediaSessionService
 import androidx.media3.session.SessionToken
+import com.google.common.util.concurrent.Futures
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 class AppleMusicLyricsWriter(private val context: Context, private val onReady: () -> Unit) {
@@ -95,11 +99,23 @@ class AppleMusicLyricsWriter(private val context: Context, private val onReady: 
         connecting = true
         statusId = R.string.connecting_music
         val epoch = generation
-        val tokenFuture = SessionToken.createSessionToken(context, source.sessionToken)
+        // Binding lets Apple Music identify the notification listener when granting player commands.
+        val intent = Intent(MediaSessionService.SERVICE_INTERFACE).setPackage(source.packageName)
+        val service = context.packageManager.resolveService(intent, 0)?.serviceInfo
+        val tokenFuture = try {
+            if (service != null && service.exported) {
+                Futures.immediateFuture(SessionToken(context, ComponentName(service.packageName, service.name)))
+            } else {
+                SessionToken.createSessionToken(context, source.sessionToken)
+            }
+        } catch (e: Exception) {
+            failed(e)
+            return
+        }
         tokenFuture.addListener({
             if (epoch == generation) {
                 try {
-                    val future = MediaController.Builder(context, tokenFuture.get())
+                    val future = MediaController.Builder(context.applicationContext, tokenFuture.get())
                         .setListener(object : MediaController.Listener {
                             override fun onDisconnected(disconnected: MediaController) {
                                 if (epoch == generation && controller === disconnected) {
