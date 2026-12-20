@@ -17,7 +17,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Ryan1202/LyricsBridge/releases/latest/download/app-release.apk"><img src="https://img.shields.io/badge/Download%20APK-2EA44F?style=for-the-badge&logo=github&logoColor=white" alt="Download APK"></a>
+  <a href="https://github.com/Ryan1202/LyricsBridge/releases/latest/download/app-release.apk">
+    <img src="design/download-en.svg" alt="Download APK" width="218" height="46">
+  </a>
 </p>
 
 <p align="center">
