@@ -17,6 +17,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Ryan1202/LyricsBridge/releases/latest/download/app-release.apk"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20APK-2EA44F?style=for-the-badge&logo=github&logoColor=white" alt="下载 APK"></a>
+</p>
+
+<p align="center">
   <b>简体中文</b> · <a href="README.en.md">English</a>
 </p>
 
@@ -102,7 +106,7 @@
 
 ### 开启同步步骤
 
-1. 参考 [源码构建](#源码构建) 编译生成 APK 并安装至设备。
+1. 从 [GitHub Releases](https://github.com/Ryan1202/LyricsBridge/releases) 下载最新版本的 APK 并安装到手机上。
 2. 打开 LyricsBridge，在首页进入 **权限设置引导**，授予 **通知使用权**。按需开启 **状态通知**。小米、Redmi 和 POCO 设备如需在后台更新歌词，请通过引导打开系统设置，将 LyricsBridge 的 **省电策略** 设为 **无限制**。
 3. 打开 Apple Music 选择任意歌曲开始播放。
 4. 返回 LyricsBridge 查看当前歌曲的歌词及匹配来源。自动同步默认开启。

@@ -17,6 +17,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Ryan1202/LyricsBridge/releases/latest/download/app-release.apk"><img src="https://img.shields.io/badge/Download%20APK-2EA44F?style=for-the-badge&logo=github&logoColor=white" alt="Download APK"></a>
+</p>
+
+<p align="center">
   <a href="README.md">简体中文</a> · <b>English</b>
 </p>
 
@@ -102,7 +106,7 @@
 
 ### Enable Sync Steps
 
-1. Build and install the APK following the [Build from Source](#build-from-source) section.
+1. Download the latest APK from [GitHub Releases](https://github.com/Ryan1202/LyricsBridge/releases) and install it on your phone.
 2. Open LyricsBridge and use **Permission setup** on the home screen to grant **Notification access**. You can also enable **Status notifications**. On Xiaomi, Redmi, and POCO devices, use the guide to open Settings and set LyricsBridge’s **Battery saver** to **No restrictions** to keep lyrics updating in the background.
 3. Open Apple Music and start playing any track.
 4. Return to LyricsBridge to view lyrics and matching status. Auto-sync is enabled by default.
