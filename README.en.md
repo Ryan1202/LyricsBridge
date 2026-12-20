@@ -48,6 +48,12 @@
 
 <p align="center"><sub>Dark appearance · English interface screenshot on actual device</sub></p>
 
+<p align="center">
+  <img src="design/carwith-screenshot.png" alt="CarWith dashboard with synced lyrics in the music card on the right" width="800">
+</p>
+
+<p align="center"><sub>CarWith local projection · Synced lyrics with Apple Music 7.1.0</sub></p>
+
 ---
 
 ## Contents
@@ -189,7 +195,7 @@ Synchronization preserves the original Media3 track title, artist, and queue ide
 ## ⚠️ Compatibility & Limitations
 
 - **Display Receiver Support**: Default synchronization requires receivers to read the lyric extension fields. With **Super Island lyrics** enabled, Xiaomi Super Island displays lyrics through the system media title. System notifications and Bluetooth head units reading that title also receive lyrics. Actual behavior depends on device firmware and receiver implementation.
-- **Apple Music Client Versions**: Metadata writing relies on Apple Music's Media3 behavior, which may change in future app updates. Tested on Xiaomi 15 (HyperOS 4) for automatic track changes and timed line updates while both apps were in the background on the home screen.
+- **Apple Music Client Versions**: Metadata writing relies on Apple Music's Media3 behavior, which may change in future app updates. Lyric writing was verified with Apple Music 7.0.0 and 7.1.0 on Xiaomi 15 (HyperOS 4). Tests also covered automatic track changes and timed line updates while both apps were in the background on the home screen.
 - **Third-Party API Stability**: QQ Music and NetEase endpoints are undocumented and subject to change or temporary outage. Inaccurate provider metadata (durations, versions, artist credits) can affect matching.
 - **Multilingual Metadata & Native Lyrics**: iTunes Lookup only corrects metadata available in its regional catalogs. Automatic cross-region track ID mapping, complete multilingual title mapping, and direct retrieval of Apple Music's own lyrics are not supported.
 - **Background Recovery Constraints**: System power-saving and background-autostart restrictions may disrupt sync. `START_STICKY` allows system restart attempts but cannot guarantee instantaneous recovery. No boot receiver is included; manual app launch is required after a force-stop.
